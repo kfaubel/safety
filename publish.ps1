@@ -89,7 +89,9 @@ $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 Invoke-Git -Args @("add", "Cargo.toml")
 Invoke-Git -Args @("commit", "-m", "Bump version to $newVersion")
 Invoke-Git -Args @("tag", "-a", $tagName, "-m", "Release $tagName")
+Invoke-Git -Args @("push")
+Invoke-Git -Args @("push", "origin", $tagName)
 
-Write-Host "Published $newVersion"
-Write-Host "Created commit and tag $tagName"
-Write-Host "Next: git push && git push origin $tagName"
+Write-Host "Publish complete."
+Write-Host "Version: $newVersion"
+Write-Host "Commit pushed and tag $tagName pushed to origin."
